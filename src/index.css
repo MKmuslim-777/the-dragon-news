@@ -18,3 +18,7 @@
 * {
   font-family: "Poppins", sans-serif;
 }
+
+.right-aside a.active {
+  @apply bg-base-300;
+}
