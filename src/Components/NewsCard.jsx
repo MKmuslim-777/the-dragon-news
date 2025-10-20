@@ -1,10 +1,19 @@
 import React from "react";
 import { FaEye, FaRegBookmark, FaShareAlt } from "react-icons/fa";
 import { AiFillStar } from "react-icons/ai";
+import { Link } from "react-router";
 
 const NewsCard = ({ news }) => {
-  const { title, author, thumbnail_url, details, rating, total_view, tags } =
-    news;
+  const {
+    id,
+    title,
+    author,
+    thumbnail_url,
+    details,
+    rating,
+    total_view,
+    tags,
+  } = news;
 
   // Convert published date to readable format
   const date = new Date(author.published_date).toLocaleDateString("en-GB", {
@@ -57,9 +66,12 @@ const NewsCard = ({ news }) => {
         <p className="text-gray-600 text-sm mb-2">
           {details.length > 200 ? details.slice(0, 200) + "..." : details}
         </p>
-        <button className="text-orange-500 font-semibold hover:underline">
+        <Link
+          to={`/news-Details/${id}`}
+          className="text-orange-500 font-semibold hover:underline"
+        >
           Read More
-        </button>
+        </Link>
 
         {/* Tags */}
         <div className="mt-3 text-xs text-gray-500">
